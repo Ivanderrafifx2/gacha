@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha World</title>
+    <link rel="stylesheet" href="gacha.css">
+</head>
+
+<body>
+
+<header>
+    <h1>GACHA WORLD</h1>
+    <p>Virtual Gacha Simulator</p>
+
+    <div class="balance">
+        🪙 <span id="coins">1000</span> Coins
+    </div>
+</header>
+
+<main>
+
+    <!-- BANNER -->
+
+    <section class="banner">
+        <h2>LEGENDARY SUMMON</h2>
+        <p>Discover powerful characters and collect them all!</p>
+
+        <div class="banner-image">🐉</div>
+
+        <span>LIMITED SUMMON</span>
+    </section>
+
+    <!-- DAILY LOGIN -->
+
+    <section class="daily-login">
+
+        <h2>🎁 DAILY LOGIN REWARD</h2>
+
+        <p>Login every day to receive free rewards!</p>
+
+        <div class="daily-rewards">
+
+            <div class="daily-reward-item">
+                <span>🪙</span>
+                <h3>500 Coins</h3>
+                <p>Daily Coins</p>
+            </div>
+
+            <div class="daily-reward-item">
+                <span>🎁</span>
+                <h3>Random Character</h3>
+                <p>Common - Rare</p>
+            </div>
+
+        </div>
+
+        <button id="dailyButton" onclick="claimDailyReward()">
+            CLAIM DAILY REWARD
+        </button>
+
+        <p id="dailyStatus">
+            Your daily reward is ready!
+        </p>
+
+    </section>
+
+    <!-- GACHA -->
+
+    <section class="gacha-area">
+
+        <h2>SUMMON PORTAL</h2>
+
+        <div class="result" id="result">
+
+            <div class="question">?</div>
+
+            <p>Your summoned characters will appear here!</p>
+
+        </div>
+
+        <div class="buttons">
+
+            <button onclick="summon(1)">
+                SUMMON x1
+                <small>100 Coins</small>
+            </button>
+
+            <button onclick="summon(10)">
+                SUMMON x10
+                <small>1000 Coins</small>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- COLLECTION -->
+
+    <section class="collection">
+
+        <div class="section-heading">
+
+            <h2>YOUR COLLECTION</h2>
+
+            <span id="totalCharacters">0 Characters</span>
+
+        </div>
+
+        <div id="collection" class="collection-grid"></div>
+
+    </section>
+
+    <!-- DROP RATES -->
+
+    <section class="rates">
+
+        <h2>DROP RATES</h2>
+
+        <p class="common">Common - 50% | Sell: 25 Coins</p>
+        <p class="rare">Rare - 30% | Sell: 75 Coins</p>
+        <p class="epic">Epic - 15% | Sell: 200 Coins</p>
+        <p class="legendary">Legendary - 4% | Sell: 750 Coins</p>
+        <p class="mythic">Mythic - 1% | Sell: 2000 Coins</p>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>Gacha World © 2026</p>
+
+    <p>Virtual coins only. No real-money transactions.</p>
+
+</footer>
+
+<script>
+
+// =================================
+// GAME DATA
+// =================================
+
+const characters = [
+    {
+        name: "Knight",
+        rarity: "Common",
+        emoji: "⚔️",
+        chance: 50,
+        sellPrice: 25
+    },
+
+    {
+        name: "Archer",
+        rarity: "Rare",
+        emoji: "🏹",
+        chance: 30,
+        sellPrice: 75
+    },
+
+    {
+        name: "Wizard",
+        rarity: "Epic",
+        emoji: "🧙",
+        chance: 15,
+        sellPrice: 200
+    },
+
+    {
+        name: "Dragon King",
+        rarity: "Legendary",
+        emoji: "🐉",
+        chance: 4,
+        sellPrice: 750
+    },
+
+    {
+        name: "Celestial God",
+        rarity: "Mythic",
+        emoji: "🌌",
+        chance: 1,
+        sellPrice: 2000
+    }
+];
+
+// =================================
+// SAVE SYSTEM
+// =================================
+
+function loadInventory() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem("gachaInventory") || "{}"
+        );
+
+        const result = {};
+
+        for (const character of characters) {
+            const count = Number(saved[character.name]);
+
+            result[character.name] =
+                Number.isSafeInteger(count) && count > 0
+                    ? count
+                    : 0;
+        }
+
+        return result;
+
+    } catch {
+        return {};
+    }
+}
+
+let coins = localStorage.getItem("gachaCoins") !== null
+    ? Number(localStorage.getItem("gachaCoins"))
+    : 1000;
+
+if (!Number.isSafeInteger(coins) || coins < 0) {
+    coins = 1000;
+}
+
+let inventory = loadInventory();
+
+let lastDailyClaim =
+    localStorage.getItem("lastDailyClaim");
+
+function saveGame() {
+
+    localStorage.setItem("gachaCoins", coins);
+
+    localStorage.setItem(
+        "gachaInventory",
+        JSON.stringify(inventory)
+    );
+
+}
+
+function updateCoins() {
+
+    document.getElementById("coins").textContent =
+        coins.toLocaleString("id-ID");
+
+    saveGame();
+
+}
+
+// =================================
+// GACHA SYSTEM
+// =================================
+
+function getCharacter() {
+
+    let roll = Math.random() * 100;
+
+    let total = 0;
+
+    for (let character of characters) {
+
+        total += character.chance;
+
+        if (roll < total) {
+            return character;
+        }
+
+    }
+
+    return characters[0];
+
+}
+
+function summon(amount) {
+
+    let cost = amount * 100;
+
+    if (coins < cost) {
+
+        alert("Not enough virtual coins!");
+
+        return;
+
+    }
+
+    coins -= cost;
+
+    let results = [];
+
+    for (let i = 0; i < amount; i++) {
+
+        let character = getCharacter();
+
+        results.push(character);
+
+        inventory[character.name] =
+            (inventory[character.name] || 0) + 1;
+
+    }
+
+    updateCoins();
+
+    updateCollection();
+
+    showResults(results);
+
+}
+
+// =================================
+// RESULT DISPLAY
+// =================================
+
+function showResults(results) {
+
+    let resultBox = document.getElementById("result");
+
+    resultBox.innerHTML = "";
+
+    results.forEach(character => {
+
+        let card = document.createElement("div");
+
+        card.className =
+            "character-card " +
+            character.rarity.toLowerCase();
+
+        card.innerHTML = `
+            <div class="character-icon">
+                ${character.emoji}
+            </div>
+
+            <h3>${character.name}</h3>
+
+            <p>${character.rarity}</p>
+        `;
+
+        resultBox.appendChild(card);
+
+    });
+
+}
+
+// =================================
+// COLLECTION SYSTEM
+// =================================
+
+function updateCollection() {
+
+    let box = document.getElementById("collection");
+
+    box.innerHTML = "";
+
+    let total = 0;
+
+    for (let character of characters) {
+
+        let count = inventory[character.name] || 0;
+
+        total += count;
+
+        let card = document.createElement("div");
+
+        card.className =
+            "collection-card " +
+            character.rarity.toLowerCase();
+
+        card.innerHTML = `
+            <div class="collection-icon">
+                ${character.emoji}
+            </div>
+
+            <h3>${character.name}</h3>
+
+            <p class="rarity">
+                ${character.rarity}
+            </p>
+
+            <p class="owned">
+                Owned: ${count}
+            </p>
+
+            <p class="sell-price">
+                ${character.sellPrice} Coins
+            </p>
+
+            <button
+                class="sell-one"
+                onclick="sellCharacter('${character.name}')"
+                ${count <= 0 ? "disabled" : ""}>
+                SELL x1
+            </button>
+
+            <button
+                class="sell-all"
+                onclick="sellAll('${character.name}')"
+                ${count <= 0 ? "disabled" : ""}>
+                SELL ALL
+            </button>
+        `;
+
+        box.appendChild(card);
+
+    }
+
+    document.getElementById("totalCharacters").textContent =
+        total + " Characters";
+
+    saveGame();
+
+}
+
+// =================================
+// SELL SYSTEM
+// =================================
+
+function sellCharacter(name) {
+
+    if (!inventory[name] || inventory[name] <= 0) {
+        return;
+    }
+
+    let character = characters.find(
+        c => c.name === name
+    );
+
+    if (!character) return;
+
+    inventory[name]--;
+
+    coins += character.sellPrice;
+
+    updateCoins();
+
+    updateCollection();
+
+}
+
+function sellAll(name) {
+
+    let count = inventory[name] || 0;
+
+    if (count <= 0) return;
+
+    let character = characters.find(
+        c => c.name === name
+    );
+
+    if (!character) return;
+
+    let total = count * character.sellPrice;
+
+    inventory[name] = 0;
+
+    coins += total;
+
+    updateCoins();
+
+    updateCollection();
+
+    alert(
+        "Successfully sold " +
+        count + " " + character.name +
+        " for " + total + " Coins!"
+    );
+
+}
+
+// =================================
+// DAILY LOGIN SYSTEM
+// =================================
+
+function getToday() {
+
+    let date = new Date();
+
+    let year = date.getFullYear();
+
+    let month = String(
+        date.getMonth() + 1
+    ).padStart(2, "0");
+
+    let day = String(
+        date.getDate()
+    ).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+function updateDailyButton() {
+
+    let button =
+        document.getElementById("dailyButton");
+
+    let status =
+        document.getElementById("dailyStatus");
+
+    if (lastDailyClaim === getToday()) {
+
+        button.disabled = true;
+
+        button.textContent = "ALREADY CLAIMED";
+
+        status.textContent =
+            "Come back tomorrow for new rewards!";
+
+    } else {
+
+        button.disabled = false;
+
+        button.textContent =
+            "CLAIM DAILY REWARD";
+
+        status.textContent =
+            "Your daily reward is ready!";
+
+    }
+
+}
+
+function claimDailyReward() {
+
+    if (lastDailyClaim === getToday()) {
+
+        alert("You already claimed today's reward!");
+
+        return;
+
+    }
+
+    // Daily reward: 500 Coins
+
+    coins += 500;
+
+    // Character reward:
+    // Common 80%, Rare 20%
+
+    let random = Math.random() * 100;
+
+    let rewardCharacter;
+
+    if (random < 80) {
+
+        rewardCharacter = characters[0];
+
+    } else {
+
+        rewardCharacter = characters[1];
+
+    }
+
+    inventory[rewardCharacter.name] =
+        (inventory[rewardCharacter.name] || 0) + 1;
+
+    // Save claim date
+
+    lastDailyClaim = getToday();
+
+    localStorage.setItem(
+        "lastDailyClaim",
+        lastDailyClaim
+    );
+
+    // Update game
+
+    updateCoins();
+
+    updateCollection();
+
+    updateDailyButton();
+
+    showResults([rewardCharacter]);
+
+    alert(
+        "DAILY REWARD CLAIMED!\n\n" +
+        "+500 Coins\n" +
+        "+1 " + rewardCharacter.name +
+        " (" + rewardCharacter.rarity + ")"
+    );
+
+}
+
+// =================================
+// INITIALIZE GAME
+// =================================
+
+updateCoins();
+
+updateCollection();
+
+updateDailyButton();
+
+</script>
+
+</body>
+</html>

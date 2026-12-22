@@ -1,0 +1,485 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #10101c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+    background: #19192b;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 2px solid #393957;
+}
+
+header h1 {
+    color: #a78bfa;
+    font-size: 32px;
+    letter-spacing: 4px;
+}
+
+header p {
+    color: #aaa;
+    margin: 8px;
+}
+
+.balance {
+    display: inline-block;
+    background: #292943;
+    padding: 12px 25px;
+    border-radius: 20px;
+    margin-top: 15px;
+    color: #facc15;
+    font-weight: bold;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* BANNER */
+
+.banner {
+    background: linear-gradient(
+        135deg,
+        #542b91,
+        #191938
+    );
+
+    border: 1px solid #9b75ff;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.banner h2 {
+    color: #facc15;
+    font-size: 28px;
+}
+
+.banner p {
+    color: #ddd;
+    margin-top: 10px;
+}
+
+.banner-image {
+    font-size: 90px;
+    margin: 20px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.banner span {
+    display: inline-block;
+    background: #facc15;
+    color: #191919;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* DAILY LOGIN */
+
+.daily-login {
+    background: linear-gradient(
+        135deg,
+        #242044,
+        #19192b
+    );
+
+    border: 1px solid #8b5cf6;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.daily-login h2 {
+    color: #facc15;
+    margin-bottom: 10px;
+}
+
+.daily-login > p {
+    color: #aaa;
+    margin: 10px 0;
+}
+
+.daily-rewards {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.daily-reward-item {
+    background: #292943;
+    border: 1px solid #454568;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 140px;
+}
+
+.daily-reward-item span {
+    font-size: 40px;
+}
+
+.daily-reward-item h3 {
+    color: #facc15;
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+.daily-reward-item p {
+    color: #60a5fa;
+    font-size: 12px;
+}
+
+#dailyButton {
+    background: linear-gradient(
+        135deg,
+        #16a34a,
+        #15803d
+    );
+
+    width: 100%;
+    max-width: 300px;
+}
+
+#dailyButton:disabled {
+    background: #444;
+    color: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#dailyStatus {
+    color: #86efac;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* GACHA */
+
+.gacha-area {
+    text-align: center;
+    background: #19192b;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.gacha-area h2,
+.collection h2,
+.rates h2 {
+    color: #a78bfa;
+    margin-bottom: 20px;
+}
+
+.result {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 150px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.question {
+    font-size: 80px;
+    color: #a78bfa;
+}
+
+/* CHARACTER RESULT */
+
+.character-card {
+    width: 130px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #292943;
+    animation: appear 0.4s ease;
+    border: 1px solid #393957;
+}
+
+.character-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.character-card h3 {
+    font-size: 14px;
+}
+
+.character-card p {
+    margin-top: 8px;
+}
+
+/* RARITY */
+
+.common {
+    color: #aaa;
+}
+
+.rare {
+    color: #60a5fa;
+}
+
+.epic {
+    color: #c084fc;
+}
+
+.legendary {
+    color: #facc15;
+}
+
+.mythic {
+    color: #fb7185;
+}
+
+.legendary.character-card {
+    border: 2px solid #facc15;
+    box-shadow: 0 0 15px #facc1560;
+}
+
+.mythic.character-card {
+    border: 2px solid #fb7185;
+    box-shadow: 0 0 20px #fb718580;
+}
+
+/* GACHA BUTTONS */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+button {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    );
+
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+button small {
+    display: block;
+    margin-top: 5px;
+    color: #ddd;
+}
+
+/* COLLECTION */
+
+.collection {
+    margin-top: 35px;
+    background: #19192b;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-heading span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(130px, 1fr)
+    );
+
+    gap: 12px;
+}
+
+.collection-card {
+    background: #292943;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #393957;
+}
+
+.collection-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.collection-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.collection-card .rarity {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.owned {
+    color: #ddd;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.sell-price {
+    color: #facc15;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* SELL BUTTONS */
+
+.collection-card button {
+    width: 100%;
+    margin-top: 7px;
+    padding: 10px 5px;
+    font-size: 12px;
+}
+
+.sell-one {
+    background: #2563eb;
+}
+
+.sell-all {
+    background: #16a34a;
+}
+
+.sell-one:hover {
+    background: #1d4ed8;
+}
+
+.sell-all:hover {
+    background: #15803d;
+}
+
+.collection-card button:disabled {
+    background: #444;
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+}
+
+/* DROP RATES */
+
+.rates {
+    background: #19192b;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.rates p {
+    margin: 12px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .banner {
+        padding: 25px 15px;
+    }
+
+    .banner h2 {
+        font-size: 22px;
+    }
+
+    .gacha-area {
+        padding: 15px;
+    }
+
+    .buttons button {
+        flex: 1;
+        padding: 13px 10px;
+    }
+
+    .collection {
+        padding: 15px;
+    }
+
+    .daily-login {
+        padding: 18px;
+    }
+
+    .daily-reward-item {
+        flex: 1;
+        min-width: 120px;
+    }
+
+}
